@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">RaftFaultLab deterministic simulation architecture</title>
+  <desc id="desc">A client submits commands to a leader in a simulated Raft cluster. A seeded virtual network delivers protocol messages, fault controls inject partitions and drops, and an event trace plus invariant checker report the result.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.node{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}.fault{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.proof{fill:#ecfdf5;stroke:#059669;stroke-width:2}.title{font:700 22px system-ui,sans-serif;fill:#0f172a}.label{font:600 16px system-ui,sans-serif;fill:#0f172a}.small{font:14px system-ui,sans-serif;fill:#334155}.line{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="560" rx="24"/>
+  <text class="title" x="44" y="48">RaftFaultLab · deterministic consensus lab</text>
+
+  <rect class="panel" x="44" y="112" width="210" height="112" rx="16"/>
+  <text class="label" x="149" y="154" text-anchor="middle">Client command</text>
+  <text class="small" x="149" y="181" text-anchor="middle">put(region, west)</text>
+
+  <rect class="node" x="342" y="88" width="250" height="158" rx="18"/>
+  <text class="label" x="467" y="129" text-anchor="middle">Leader node</text>
+  <text class="small" x="467" y="157" text-anchor="middle">term · log · commit index</text>
+  <text class="small" x="467" y="184" text-anchor="middle">majority commits current-term entries</text>
+
+  <rect class="panel" x="690" y="88" width="386" height="158" rx="18"/>
+  <text class="label" x="883" y="124" text-anchor="middle">Followers</text>
+  <rect class="node" x="728" y="145" width="92" height="68" rx="12"/>
+  <rect class="node" x="837" y="145" width="92" height="68" rx="12"/>
+  <rect class="node" x="946" y="145" width="92" height="68" rx="12"/>
+  <text class="small" x="774" y="185" text-anchor="middle">n2</text>
+  <text class="small" x="883" y="185" text-anchor="middle">n3</text>
+  <text class="small" x="992" y="185" text-anchor="middle">n4</text>
+
+  <rect class="fault" x="72" y="330" width="286" height="140" rx="18"/>
+  <text class="label" x="215" y="369" text-anchor="middle">Deterministic fault controls</text>
+  <text class="small" x="215" y="399" text-anchor="middle">partitions · message drops</text>
+  <text class="small" x="215" y="425" text-anchor="middle">crash / restart · seeded delays</text>
+
+  <rect class="panel" x="418" y="330" width="286" height="140" rx="18"/>
+  <text class="label" x="561" y="369" text-anchor="middle">Virtual network</text>
+  <text class="small" x="561" y="399" text-anchor="middle">ordered event queue</text>
+  <text class="small" x="561" y="425" text-anchor="middle">replayable from one seed</text>
+
+  <rect class="proof" x="764" y="330" width="300" height="140" rx="18"/>
+  <text class="label" x="914" y="369" text-anchor="middle">Inspectable evidence</text>
+  <text class="small" x="914" y="399" text-anchor="middle">JSONL event trace</text>
+  <text class="small" x="914" y="425" text-anchor="middle">safety invariant checks</text>
+
+  <path class="line" d="M254 168 H334"/>
+  <path class="line" d="M592 168 H682"/>
+  <path class="line dash" d="M358 399 H410"/>
+  <path class="line" d="M704 399 H756"/>
+  <path class="line dash" d="M561 322 V260"/>
+  <path class="line dash" d="M760 330 C730 280 680 248 592 220"/>
+</svg>
